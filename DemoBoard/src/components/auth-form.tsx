@@ -29,9 +29,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [state, action, pending] = useActionState(isSignup ? signup : login, undefined);
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-full max-w-sm overflow-hidden border-t-4 border-t-primary shadow-lg">
       <CardHeader>
-        <CardTitle className="text-xl">{isSignup ? "회원가입" : "로그인"}</CardTitle>
+        <span className="mb-2 flex size-11 items-center justify-center rounded-xl bg-primary text-lg font-black text-secondary">
+          D
+        </span>
+        <CardTitle className="text-2xl font-extrabold">{isSignup ? "회원가입" : "로그인"}</CardTitle>
         <CardDescription>
           {isSignup
             ? "아이디와 비밀번호만 입력하면 바로 가입됩니다."
@@ -91,14 +94,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
         </CardContent>
 
         <CardFooter className="mt-6 flex flex-col gap-3">
-          <Button type="submit" className="w-full" disabled={pending}>
+          <Button type="submit" size="lg" className="h-11 w-full text-base font-bold" disabled={pending}>
             {pending ? "처리 중..." : isSignup ? "가입하기" : "로그인"}
           </Button>
           <p className="text-sm text-muted-foreground">
             {isSignup ? "이미 계정이 있나요? " : "계정이 없나요? "}
             <Link
               href={isSignup ? "/login" : "/signup"}
-              className="font-medium text-foreground underline underline-offset-4"
+              className="font-semibold text-secondary underline decoration-primary decoration-2 underline-offset-4"
             >
               {isSignup ? "로그인" : "회원가입"}
             </Link>

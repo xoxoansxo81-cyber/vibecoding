@@ -44,9 +44,9 @@ async function PostDetail({ params }: { params: Promise<{ id: string }> }) {
         목록으로
       </Link>
 
-      <Card>
+      <Card className="border-t-4 border-t-primary">
         <CardHeader className="border-b">
-          <CardTitle className="text-2xl">{post.title}</CardTitle>
+          <CardTitle className="text-2xl font-extrabold">{post.title}</CardTitle>
           <CardDescription>
             {post.authorName} · {formatDate(post.createdAt)}
             {edited && ` (수정됨 ${formatDate(post.updatedAt)})`}

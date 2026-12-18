@@ -24,9 +24,9 @@ export function PostForm({ heading, submitLabel, cancelHref, action, defaultValu
   const values = state?.values ?? defaultValues;
 
   return (
-    <Card>
+    <Card className="border-t-4 border-t-primary">
       <CardHeader>
-        <CardTitle className="text-xl">{heading}</CardTitle>
+        <CardTitle className="text-xl font-extrabold">{heading}</CardTitle>
       </CardHeader>
       <form action={formAction}>
         <CardContent className="flex flex-col gap-4">
@@ -68,7 +68,7 @@ export function PostForm({ heading, submitLabel, cancelHref, action, defaultValu
           <Link href={cancelHref} className={buttonVariants({ variant: "outline" })}>
             취소
           </Link>
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" className="font-bold" disabled={pending}>
             {pending ? "저장 중..." : submitLabel}
           </Button>
         </CardFooter>
