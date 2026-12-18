@@ -12,6 +12,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "demoport"],
       "port": 8080
+    },
+    {
+      "name": "game1",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "game1", "run", "dev", "--", "-p", "3100"],
+      "port": 3100
     }
   ]
 }
