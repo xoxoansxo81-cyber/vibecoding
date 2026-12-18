@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "DemoBoard", "run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "demoport",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "demoport"],
+      "port": 8080
     }
   ]
 }

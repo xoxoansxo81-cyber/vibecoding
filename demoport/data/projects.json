@@ -1,0 +1,26 @@
+[
+  {
+    "title": "업무 자동화 봇 (예시)",
+    "description": "매일 반복하던 엑셀 취합과 보고서 메일 발송을 Python 스크립트로 자동화해 하루 30분을 절약했습니다.",
+    "tags": ["Python", "openpyxl", "smtplib"],
+    "icon": "py",
+    "github": "https://github.com/",
+    "demo": ""
+  },
+  {
+    "title": "반응형 랜딩 페이지 (예시)",
+    "description": "시맨틱 HTML5와 CSS Grid로 만든 접근성 높은 반응형 랜딩 페이지. Lighthouse 접근성 100점.",
+    "tags": ["HTML5", "CSS3", "JavaScript"],
+    "icon": "</>",
+    "github": "https://github.com/",
+    "demo": "https://github.com/"
+  },
+  {
+    "title": "날씨 대시보드 (예시)",
+    "description": "공공 API에서 받은 날씨 데이터를 Flask로 가공하고 HTML5 화면으로 보여주는 대시보드입니다.",
+    "tags": ["Python", "HTML5", "Flask"],
+    "icon": "☀",
+    "github": "https://github.com/",
+    "demo": ""
+  }
+]
