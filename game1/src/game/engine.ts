@@ -301,7 +301,7 @@ export class Game {
     if ((input.fire || input.pointer) && this.shotCd <= 0) {
       this.shotCd = 7;
       const mk = (ox: number, vx: number) =>
-        this.shots.push({ x: p.x + ox, y: p.y - 14, vx, vy: -11, r: 3, alive: true });
+        this.shots.push({ x: p.x + ox, y: p.y - 24, vx, vy: -11, r: 3, alive: true });
       mk(-5, 0);
       mk(5, 0);
       if (this.power >= 2) {
@@ -685,7 +685,7 @@ export class Game {
       // 그림자 (고도감)
       ctx.fillStyle = "rgba(0,0,0,0.28)";
       ctx.beginPath();
-      ctx.ellipse(p.x + 22, p.y + 30, 12, 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(p.x + 22, p.y + 32, 20, 9, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -768,36 +768,92 @@ export class Game {
     const p = this.player;
     ctx.save();
     ctx.translate(p.x, p.y);
-    const sk = p.bank * 0.25;
-    // 엔진 불꽃
-    const fl = 6 + Math.sin(this.frame * 0.8) * 3;
-    ctx.fillStyle = "#ffb347";
+    // 좌우 이동 시 살짝 기울어 보이도록
+    ctx.rotate(p.bank * 0.08);
+    ctx.scale(1 - Math.abs(p.bank) * 0.12, 1);
+
+    // 4발 점보 여객기 (위에서 본 모습)
+    const ENGINES: [number, number][] = [
+      [-17, 5],
+      [-9, 0],
+      [9, 0],
+      [17, 5],
+    ];
+
+    // 엔진 배기 불꽃
+    const fl = 4 + Math.sin(this.frame * 0.8) * 2;
+    ctx.fillStyle = "rgba(255, 190, 90, 0.85)";
+    for (const [ex, ey] of ENGINES) {
+      ctx.beginPath();
+      ctx.moveTo(ex - 1.5, ey + 5);
+      ctx.lineTo(ex, ey + 5 + fl);
+      ctx.lineTo(ex + 1.5, ey + 5);
+      ctx.fill();
+    }
+
+    // 주날개 (후퇴익)
+    ctx.fillStyle = "#c9d2db";
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(s * 2.5, -7);
+      ctx.lineTo(s * 25, 9);
+      ctx.lineTo(s * 25, 12);
+      ctx.lineTo(s * 2.5, 5);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // 수평 꼬리날개
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(s * 2, 14);
+      ctx.lineTo(s * 11, 21);
+      ctx.lineTo(s * 11, 23);
+      ctx.lineTo(s * 2, 20);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 엔진 나셀
+    for (const [ex, ey] of ENGINES) {
+      ctx.fillStyle = "#8b96a3";
+      ctx.fillRect(ex - 2, ey - 4, 4, 9);
+      ctx.fillStyle = "#3b4450";
+      ctx.fillRect(ex - 1.5, ey - 4, 3, 1.5);
+    }
+
+    // 동체 (하늘색 도색)
+    ctx.fillStyle = "#8ccfee";
     ctx.beginPath();
-    ctx.moveTo(-4, 12);
-    ctx.lineTo(0, 12 + fl);
-    ctx.lineTo(4, 12);
+    ctx.moveTo(0, -26);
+    ctx.quadraticCurveTo(3.6, -23, 3.6, -16);
+    ctx.lineTo(3.4, 16);
+    ctx.quadraticCurveTo(2.4, 23, 0, 25);
+    ctx.quadraticCurveTo(-2.4, 23, -3.4, 16);
+    ctx.lineTo(-3.6, -16);
+    ctx.quadraticCurveTo(-3.6, -23, 0, -26);
     ctx.fill();
-    // 날개
-    ctx.fillStyle = "#cfd8e3";
+
+    // 2층 객실 혹 (점보기 특유의 앞쪽 혹)
+    ctx.fillStyle = "#b5e2f7";
     ctx.beginPath();
-    ctx.moveTo(0, -18);
-    ctx.lineTo(17 - sk * 6, 10);
-    ctx.lineTo(6, 8);
-    ctx.lineTo(0, 13);
-    ctx.lineTo(-6, 8);
-    ctx.lineTo(-17 - sk * 6, 10);
+    ctx.ellipse(0, -15, 2.4, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 동체 하단 은색 띠 & 수직 꼬리날개
+    ctx.fillStyle = "#e7edf2";
+    ctx.fillRect(-0.8, -4, 1.6, 18);
+    ctx.fillStyle = "#3b7fb6";
+    ctx.beginPath();
+    ctx.moveTo(-1, 13);
+    ctx.lineTo(1, 13);
+    ctx.lineTo(0.8, 25);
+    ctx.lineTo(-0.8, 25);
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = "#7f8ea3";
-    ctx.fillRect(-15 - sk * 6, 6, 5, 5);
-    ctx.fillRect(10 - sk * 6, 6, 5, 5);
-    // 동체 줄무늬 & 캐노피
-    ctx.fillStyle = "#e0563b";
-    ctx.fillRect(-2, -6, 4, 14);
-    ctx.fillStyle = "#3ee6ff";
-    ctx.beginPath();
-    ctx.ellipse(0, -6, 3.5, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
+
+    // 조종석 창
+    ctx.fillStyle = "#1d2a38";
+    ctx.fillRect(-2, -23, 4, 1.6);
     ctx.restore();
   }
 
